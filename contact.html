@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send a pre-order request or question to North Star Bakery.">
+  <title>Contact | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="images/bakery-logo_c.png" alt="North Star Bakery logo showing a loaf of bread with a wheat sprig inside it" width="160">
+    <h1>Contact Us</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Inquiry and Pre-Order Request Form</h2>
+      <p>Tell us what you need and we will get back to you. Fields marked required must be completed.</p>
+      <p id="welcome-note" class="note" hidden></p>
+      <div class="saved-panel" id="saved-panel">
+        <h3>Your saved items (<span id="saved-count">0</span>)</h3>
+        <p id="saved-empty">You have not saved any items yet. <a href="products.html">Browse our products</a> and tap Save on anything you would like to pre-order.</p>
+        <ul id="saved-list" class="saved-list"></ul>
+        <button type="button" id="add-saved" class="secondary-btn" hidden>Add saved items to my request</button>
+      </div>
+      <form action="#" method="post" id="request-form">
+        <fieldset>
+          <legend>Your Request</legend>
+          <p>
+            <label for="name">Name (required)</label><br>
+            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="name-error">
+            <span class="field-error" id="name-error" aria-live="polite"></span>
+          </p>
+          <p>
+            <label for="email">Email (required)</label><br>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <span class="field-error" id="email-error" aria-live="polite"></span>
+          </p>
+          <p>
+            <label for="pickup">Pickup date (required)</label><br>
+            <input type="date" id="pickup" name="pickup" required aria-describedby="pickup-error">
+            <span class="field-error" id="pickup-error" aria-live="polite"></span>
+          </p>
+          <p>
+            <label for="request-type">Request type (required)</label><br>
+            <select id="request-type" name="request-type" required aria-describedby="request-type-error">
+              <option value="">Choose one</option>
+              <option value="pre-order">Pre-order</option>
+              <option value="question">General question</option>
+            </select>
+            <span class="field-error" id="request-type-error" aria-live="polite"></span>
+          </p>
+          <p>
+            <label for="details">Item details (required)</label><br>
+            <textarea id="details" name="details" rows="4" cols="40" minlength="5" maxlength="500" placeholder="Example: 2 Signature Loaves and a dozen cookies" required aria-describedby="details-error"></textarea>
+            <span class="field-error" id="details-error" aria-live="polite"></span>
+          </p>
+          <p>
+            <label for="allergies">Allergy notes (optional)</label><br>
+            <textarea id="allergies" name="allergies" rows="3" cols="40" maxlength="300" aria-describedby="allergies-error"></textarea>
+            <span class="field-error" id="allergies-error" aria-live="polite"></span>
+          </p>
+          <button type="submit">Send Request</button>
+          <div class="form-status" id="form-status" role="status" tabindex="-1" hidden></div>
+          <p><button type="button" id="forget-details" class="link-button" hidden>Forget my saved name and email</button></p>
+        </fieldset>
+      </form>
+    </section>
+    <section>
+      <h2>Location</h2>
+      <p>123 Main Street, Your Neighborhood (placeholder address)</p>
+    </section>
+    <section>
+      <h2>Hours of Operation</h2>
+      <ul>
+        <li>Monday to Friday: 6:30 a.m. to 6:00 p.m.</li>
+        <li>Saturday: 7:00 a.m. to 4:00 p.m.</li>
+        <li>Sunday: 8:00 a.m. to 1:00 p.m.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 North Star Bakery. Baked fresh with love.</p>
+    <p>Pre-order or ask a question: <a href="contact.html">Contact us</a>.</p>
+  </footer>
+</body>
+</html>

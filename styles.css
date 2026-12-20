@@ -1,0 +1,475 @@
+/* North Star Bakery - Touchstone 3
+   Palette: cream #FFF8F0, brown #6B3E26, peach #D88C5A, charcoal #2F2A26
+   Fonts: Georgia (headings), Arial (body)
+   Approach: mobile-first, Flexbox layout, media query at 768px */
+
+:root {
+  --cream: #FFF8F0;
+  --brown: #6B3E26;
+  --peach: #D88C5A;
+  --charcoal: #2F2A26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+  background-color: var(--cream);
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: 2rem;
+  color: var(--cream);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: var(--brown);
+  border-bottom: 3px solid var(--peach);
+  padding-bottom: 0.25rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--brown);
+  font-weight: bold;
+}
+
+a:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--brown);
+}
+
+header img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  color: var(--cream);
+  text-decoration: none;
+  border: 2px solid var(--peach);
+  border-radius: 6px;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+/* ---------- Main content (Flexbox) ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+}
+
+main section {
+  flex: 1 1 100%;
+  padding: 1rem;
+  border: 2px solid var(--peach);
+  border-radius: 8px;
+}
+
+main img,
+main video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.75rem 0;
+  border-radius: 8px;
+}
+
+main ul {
+  padding-left: 1.25rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-style: italic;
+  color: var(--brown);
+}
+
+/* ---------- Form ---------- */
+fieldset {
+  padding: 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 8px;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--charcoal);
+  background-color: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--cream);
+  background-color: var(--brown);
+  border: 2px solid var(--brown);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--cream);
+  background-color: var(--charcoal);
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: var(--peach);
+}
+
+footer a:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+/* ---------- Larger screens (768px and up) ---------- */
+@media (min-width: 768px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    text-align: left;
+  }
+
+  h1 {
+    flex: 1;
+    margin: 0 1rem;
+  }
+
+  nav ul {
+    justify-content: flex-end;
+  }
+
+  main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 2rem;
+  }
+
+  /* Cards sit side by side and wrap; the first section spans the full row */
+  main section {
+    flex: 1 1 280px;
+  }
+
+  main section:first-child {
+    flex-basis: 100%;
+  }
+}
+
+
+/* =====================================================
+   Touchstone 4 additions: interactive list, validation
+   Same four brand colors, plus one red used only for errors.
+   ===================================================== */
+
+:root {
+  --error: #9B2226;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Filter buttons ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.filter-btn,
+.secondary-btn,
+.save-btn,
+.remove-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  color: var(--brown);
+  background-color: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.secondary-btn:hover,
+.save-btn:hover,
+.remove-btn:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+.filter-btn[aria-pressed="true"],
+.save-btn[aria-pressed="true"] {
+  color: var(--cream);
+  background-color: var(--brown);
+}
+
+.filter-btn[aria-pressed="true"]:hover,
+.save-btn[aria-pressed="true"]:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+/* ---------- Menu and saved list (Flexbox) ---------- */
+.menu-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  flex: 1 1 auto;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--peach);
+  border-radius: 8px;
+}
+
+.menu-item h3 {
+  margin-top: 0.25rem;
+}
+
+.menu-item .price {
+  margin: 0;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+.menu-item .item-note {
+  flex: 1 1 auto;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.saved-panel {
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 2px solid var(--brown);
+  border-radius: 8px;
+}
+
+.saved-panel h3 {
+  margin-top: 0;
+}
+
+.saved-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--peach);
+}
+
+.saved-name {
+  flex: 1 1 8rem;
+}
+
+.remove-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Validation feedback ---------- */
+.field-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: bold;
+  color: var(--error);
+}
+
+.field-error:not(:empty)::before {
+  content: "\26A0\00a0";
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 3px;
+}
+
+.form-status,
+.note {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--brown);
+  border-left-width: 8px;
+  border-radius: 6px;
+}
+
+.form-status.error {
+  color: var(--error);
+  border-color: var(--error);
+  font-weight: bold;
+}
+
+.link-button {
+  padding: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--brown);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--charcoal);
+  background-color: var(--peach);
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) {
+  main section.builder {
+    flex-basis: 100%;
+  }
+
+  .menu-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .saved-panel {
+    flex: 0 0 280px;
+    margin: 0;
+  }
+
+  .menu-item {
+    flex-basis: 200px;
+  }
+}

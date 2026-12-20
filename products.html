@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore North Star Bakery breads, pastries, and cakes with price ranges.">
+  <title>Products | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="images/bakery-logo_c.png" alt="North Star Bakery logo showing a loaf of bread with a wheat sprig inside it" width="160">
+    <h1>Our Products</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" aria-current="page">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Our Signature Loaf</h2>
+      <figure>
+        <img src="images/bakery-signature-loaf_c.png" alt="Round Signature Loaf with a dark, flour-dusted crust resting on a checked kitchen towel" width="500">
+        <figcaption>Our Signature Loaf: a rustic, slow-fermented round with a deep golden crust and a soft, tangy crumb.</figcaption>
+      </figure>
+    </section>
+    <section class="builder" id="builder" aria-labelledby="builder-heading">
+      <h2 id="builder-heading">Build Your Pre-Order List</h2>
+      <p>Tap Save on anything you want to pick up. Your list is remembered on this device, and you can send it with a pre-order request.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter items by category"></div>
+      <div class="menu-layout">
+        <div class="menu-grid" id="menu-list"></div>
+        <aside class="saved-panel" aria-labelledby="saved-heading">
+          <h3 id="saved-heading">My saved items (<span id="saved-count">0</span>)</h3>
+          <p id="saved-empty">Nothing saved yet. Tap Save on an item to start your list.</p>
+          <ul id="saved-list" class="saved-list"></ul>
+          <p id="saved-actions" hidden><a href="contact.html">Send my list with a pre-order request</a></p>
+          <button type="button" id="clear-saved" class="secondary-btn" hidden>Clear my list</button>
+        </aside>
+      </div>
+      <p id="menu-status" class="visually-hidden" role="status"></p>
+      <noscript><p>The Pre-Order List builder needs JavaScript. You can still <a href="contact.html">send a pre-order request</a> without it.</p></noscript>
+    </section>
+    <section>
+      <h2>Breads</h2>
+      <img src="images/bakery-bread_c.png" alt="Crusty artisan loaves, some seeded and some dusted with flour, on display behind glass" width="500">
+      <p>Sourdough, seeded whole grain, and soft family sandwich loaves, baked fresh every morning.</p>
+      <p>Price range: $6 to $12 per loaf</p>
+    </section>
+    <section>
+      <h2>Pastries and Cookies</h2>
+      <p>Croissants, cinnamon rolls, scones, and hand-rolled cookies, perfect for a morning treat or a bakery box to share.</p>
+      <p>Price range: $3 to $6 each</p>
+    </section>
+    <section>
+      <h2>Cakes</h2>
+      <p>Celebration cakes in classic and seasonal flavors, made to order for birthdays, weddings, and community events.</p>
+      <p>Price range: $35 to $120, depending on size and design</p>
+      <p>Prices are estimates and online checkout is not available. <a href="contact.html">Send a pre-order request</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 North Star Bakery. Baked fresh with love.</p>
+    <p>Pre-order or ask a question: <a href="contact.html">Contact us</a>.</p>
+  </footer>
+</body>
+</html>
